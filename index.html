@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈雨轩 — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3d;
+    --ink-muted: #6b6b6b;
+    --rule: #d0ccc4;
+    --rule-light: #e8e4de;
+    --bg: #f7f4ef;
+    --bg-warm: #f0ece4;
+    --accent: #8b4513;
+    --accent-soft: #a0522d;
+    --accent-pale: #f5e6d8;
+    --gold: #b8860b;
+    --white: #fdfcf9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans SC', 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .page-wrapper {
+    max-width: 860px;
+    margin: 48px auto;
+    background: var(--white);
+    box-shadow: 0 2px 40px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  /* ── Header ────────────────────────────────── */
+  .header {
+    padding: 56px 64px 40px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle at top right, var(--accent-pale) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .name-block { position: relative; }
+
+  .name-en {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .name-zh {
+    font-family: 'IBM Plex Sans SC', 'IBM Plex Sans', sans-serif;
+    font-size: 52px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .tagline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+  }
+
+  .contact-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  .contact-item a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .contact-item a:hover { border-bottom-color: var(--accent); }
+
+  .meta-row {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 3px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  /* ── Body layout ────────────────────────────── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+  }
+
+  .main-col {
+    padding: 44px 48px 48px 64px;
+    border-right: 1px solid var(--rule-light);
+  }
+
+  .side-col {
+    padding: 44px 36px 48px 32px;
+  }
+
+  /* ── Section titles ─────────────────────────── */
+  .section { margin-bottom: 44px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── Project entries ────────────────────────── */
+  .project { margin-bottom: 32px; }
+  .project:last-child { margin-bottom: 0; }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .project-title {
+    font-family: 'IBM Plex Sans SC', 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .project-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .project-sub {
+    font-size: 11.5px;
+    color: var(--accent-soft);
+    margin-bottom: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .project-sub a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  /* ── Tech tags ──────────────────────────────── */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    color: var(--ink-muted);
+    border-radius: 2px;
+  }
+
+  .tag.highlight {
+    background: var(--accent-pale);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── Bullet points ──────────────────────────── */
+  .bullets { margin: 8px 0; }
+
+  .bullet {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+
+  .bullet::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* ── Sub-group ──────────────────────────────── */
+  .sub-group { margin: 12px 0; }
+
+  .sub-group-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    padding-left: 0;
+  }
+
+  /* ── Side: Education ────────────────────────── */
+  .edu-block { margin-bottom: 24px; }
+
+  .edu-school {
+    font-family: 'IBM Plex Sans SC', 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .edu-degree {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+
+  .edu-period {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .course-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .course-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    padding: 2px 0;
+    border-bottom: 1px dotted var(--rule-light);
+  }
+
+  .course-name { color: var(--ink-soft); }
+
+  .course-score {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  /* ── Side: Skills ───────────────────────────── */
+  .skill-block { margin-bottom: 20px; }
+
+  .skill-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .skill-chip {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    border-radius: 2px;
+    font-family: 'IBM Plex Sans SC', 'IBM Plex Sans', sans-serif;
+  }
+
+  .skill-chip.primary {
+    background: var(--accent-pale);
+    border-color: #c4773a;
+    color: var(--accent);
+  }
+
+  /* ── Footer ─────────────────────────────────── */
+  .resume-footer {
+    padding: 16px 64px;
+    border-top: 1px solid var(--rule-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--rule);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Print / PDF button ─────────────────────── */
+  .print-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    padding: 12px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    transition: background 0.2s, transform 0.15s;
+    z-index: 100;
+  }
+
+  .print-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ── Paper divider decoration ───────────────── */
+  .ornament {
+    text-align: center;
+    color: var(--rule);
+    font-size: 14px;
+    margin: 16px 0;
+    letter-spacing: 0.5em;
+  }
+
+  /* ── Print styles ───────────────────────────── */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    html, body {
+      width: 210mm;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: white !important;
+    }
+
+    .page-wrapper {
+      width: 210mm !important;
+      max-width: 210mm !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .print-btn, .print-hint { display: none !important; }
+
+    .header { padding: 32px 48px 24px !important; }
+    .main-col { padding: 28px 36px 32px 48px !important; }
+    .side-col { padding: 28px 28px 32px 24px !important; }
+    .resume-footer { padding: 10px 48px !important; }
+
+    .header, .main-col, .side-col {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    a { color: inherit !important; }
+    .project { page-break-inside: avoid; }
+    .section { page-break-inside: avoid; }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  /* ── Fade-in animation ──────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header        { animation: fadeUp 0.5s ease both; }
+  .main-col      { animation: fadeUp 0.5s 0.1s ease both; }
+  .side-col      { animation: fadeUp 0.5s 0.18s ease both; }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ── HEADER ───────────────────────────────── -->
+  <header class="header">
+    <div class="header-top">
+      <div class="name-block">
+        <div class="name-en">Chen Yuxuan · Software Engineer</div>
+        <div class="name-zh">陈雨轩</div>
+        <div class="tagline">LLM Engineering · RAG · Agent Architecture · MCP Protocol</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">+86 189-8045-8046</div>
+        <div class="contact-item"><a href="mailto:bruce123asn@gmail.com">bruce123asn@gmail.com</a></div>
+        <div class="contact-item"><a href="https://github.com/burceasn" target="_blank">github.com/burceasn</a></div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <span class="meta-pill">男 · 22岁</span>
+      <span class="meta-pill">四川籍</span>
+      <span class="meta-pill">雅思 7.0</span>
+      <span class="meta-pill">Python · JavaScript</span>
+    </div>
+  </header>
+
+  <!-- ── BODY ─────────────────────────────────── -->
+  <div class="body">
+
+    <!-- ── MAIN ─────────────────────────────── -->
+    <main class="main-col">
+
+      <!-- RESEARCH -->
+      <section class="section">
+        <div class="section-title">科研项目</div>
+
+        <div class="project">
+          <div class="project-header">
+            <span class="project-title">LitChat — 文献探索对话系统</span>
+            <span class="project-meta">2024.07 — 2025.03</span>
+          </div>
+          <div class="project-sub">
+            电子科技大学 · 计算机学院 &nbsp;·&nbsp;
+            <a href="https://doi.org/10.48550/arXiv.2505.23789" target="_blank">IJCAI 论文发表 ↗</a>
+          </div>
+          <div class="project-desc">
+            参与发表 IJCAI 论文，负责 RAG 检索系统与知识图谱构建的核心设计，实现了面向学术文献的智能对话检索平台。
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-group-title">LLM 工程</div>
+            <div class="bullets">
+              <div class="bullet">使用 Function Calling 实现结构化信息抽取，设计严格 JSON Schema 约束输出格式</div>
+              <div class="bullet">支持多 LLM Provider 切换（DeepSeek / OpenAI / Ollama），统一 API 调用接口</div>
+              <div class="bullet">设计多级缓存系统，避免重复 LLM 调用，显著降低 Token 成本</div>
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-group-title">知识图谱 Agent</div>
+            <div class="bullets">
+              <div class="bullet">层次化实体提取策略，区分论文特定实体 vs 可复用概念实体</div>
+              <div class="bullet">1–10 分关系强度量化，支持 Agent 推理时的权重传播</div>
+              <div class="bullet">基于 Levenshtein 距离自动合并相似实体，解决命名不一致问题</div>
+              <div class="bullet">Harmonic Credit Model 计算作者贡献权重</div>
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-group-title">RAG 检索</div>
+            <div class="bullets">
+              <div class="bullet">混合检索架构：语义向量 Embeddings + 关键词匹配 + 知识图谱关系推理</div>
+              <div class="bullet">发现 embedding model 为 instruction-aware 类型，针对性设计 instruction prefix 解决 QA-GAP 语义不对称问题，显著提升召回率</div>
+            </div>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag highlight">RAG</span>
+            <span class="tag highlight">Knowledge Graph</span>
+            <span class="tag highlight">Function Calling</span>
+            <span class="tag">Embeddings</span>
+            <span class="tag">DeepSeek</span>
+            <span class="tag">OpenAI</span>
+            <span class="tag">Ollama</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERSONAL PROJECTS -->
+      <section class="section">
+        <div class="section-title">个人项目</div>
+
+        <!-- Crypto-Skill -->
+        <div class="project">
+          <div class="project-header">
+            <span class="project-title">Crypto-Skill</span>
+            <span class="project-meta">clawhub 下载 100+</span>
+          </div>
+          <div class="project-sub">
+            <a href="https://github.com/burceasn/crypto-skill" target="_blank">github.com/burceasn/crypto-skill ↗</a>
+          </div>
+          <div class="project-desc">
+            面向 AI Agent 工具链设计的加密货币分析 Skill，深入实践 Agent Skill 架构规范。
+          </div>
+          <div class="bullets">
+            <div class="bullet">设计 SKILL.md 规范：触发条件、工具边界、参数提取规则</div>
+            <div class="bullet">AI-Ready 输出：所有命令输出标准化 JSON，便于 LLM 解析与管道处理</div>
+            <div class="bullet">TechnicalAnalysis 纯计算模块设计，计算/数据分离，支持 MCP 工具链集成</div>
+            <div class="bullet">触发词映射设计：「BTC价格」→ <code>inst_id="BTC-USDT"</code> 等参数提取规则</div>
+            <div class="bullet">对接 OKX API + alternative.me，提供完整市场数据获取能力</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag highlight">Agent Skill</span>
+            <span class="tag highlight">MCP</span>
+            <span class="tag">OKX API</span>
+            <span class="tag">Python</span>
+            <span class="tag">JSON Schema</span>
+          </div>
+        </div>
+
+        <div class="ornament">· · ·</div>
+
+        <!-- China Stock -->
+        <div class="project">
+          <div class="project-header">
+            <span class="project-title">China-Stock-Analysis-MCP</span>
+            <span class="project-meta">科大讯飞 Agent 比赛</span>
+          </div>
+          <div class="project-sub">FastMCP · Python · stdio / HTTP 双模式</div>
+          <div class="project-desc">
+            深度实践 MCP（Model Context Protocol）协议，面向讯飞星辰、阿里百炼等平台实现可部署的 Agent 工具服务。
+          </div>
+          <div class="bullets">
+            <div class="bullet">双模式架构：stdio 模式（本地 Claude Desktop）+ HTTP 流式模式（云端部署）</div>
+            <div class="bullet">设计三大 MCP Tool：<code>get_stock_technical_snapshot</code>、<code>get_income_data</code>、<code>read_candles_type</code></div>
+            <div class="bullet">信号语义化：技术指标转为 LLM 可理解标签（超买/超卖、金叉/死叉）</div>
+            <div class="bullet">智能输入解析：支持公司名称 / 代码 / 模糊匹配多种输入，降低 Agent 调用门槛</div>
+            <div class="bullet">基于 Tushare Token 认证（非爬虫），适合 MCP 服务对外部署</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag highlight">MCP Protocol</span>
+            <span class="tag highlight">FastMCP</span>
+            <span class="tag">Claude Desktop</span>
+            <span class="tag">Tushare</span>
+            <span class="tag">Python</span>
+            <span class="tag">HTTP SSE</span>
+          </div>
+        </div>
+
+        <div class="ornament">· · ·</div>
+
+        <!-- Agent Arch -->
+        <div class="project">
+          <div class="project-header">
+            <span class="project-title">AI Agent 平台架构研究</span>
+          </div>
+          <div class="project-desc">
+            系统性研究主流 Agent 平台的架构设计与工具集成机制。
+          </div>
+          <div class="bullets">
+            <div class="bullet">Claude Code / OpenCode：Plan-Execute 架构、Skill 加载机制、工具调用流程</div>
+            <div class="bullet">MCP 协议：stdio/HTTP 传输模式、Tool / Resource / Prompt 三种能力定义</div>
+            <div class="bullet">理解 Tool vs Skill vs MCP 三者的定位差异与集成方式</div>
+            <div class="bullet">Agent 循环：Plan → Execute → Observe → Reflect 执行机制</div>
+            <div class="bullet">上下文管理：Session、Memory、Knowledge 的持久化机制</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag highlight">Agent Architecture</span>
+            <span class="tag">Claude Code</span>
+            <span class="tag">Function Calling</span>
+            <span class="tag">Context Management</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── SIDEBAR ────────────────────────────── -->
+    <aside class="side-col">
+
+      <!-- EDUCATION -->
+      <section class="section">
+        <div class="section-title">教育背景</div>
+        <div class="edu-block">
+          <div class="edu-school">电子科技大学</div>
+          <div class="edu-degree">电子信息工程 · 本科</div>
+          <div class="edu-period">2023.09 — 2027.06 · 成都</div>
+
+          <div class="course-grid">
+            <div class="course-item">
+              <span class="course-name">人工智能与机器学习</span>
+              <span class="course-score">95</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">编程导论</span>
+              <span class="course-score">95</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">微积分 I</span>
+              <span class="course-score">92</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Python 程序设计</span>
+              <span class="course-score">86</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">走近人工智能</span>
+              <span class="course-score">86</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">信号与系统</span>
+              <span class="course-score">88</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">微积分 II</span>
+              <span class="course-score">84</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section">
+        <div class="section-title">技术能力</div>
+
+        <div class="skill-block">
+          <div class="skill-label">核心技术</div>
+          <div class="skill-list">
+            <span class="skill-chip primary">RAG 系统</span>
+            <span class="skill-chip primary">LLM 工程</span>
+            <span class="skill-chip primary">MCP 协议</span>
+            <span class="skill-chip primary">Agent 架构</span>
+          </div>
+        </div>
+
+        <div class="skill-block">
+          <div class="skill-label">编程语言</div>
+          <div class="skill-list">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-block">
+          <div class="skill-label">框架 & 工具</div>
+          <div class="skill-list">
+            <span class="skill-chip">FastMCP</span>
+            <span class="skill-chip">OpenAI SDK</span>
+            <span class="skill-chip">DeepSeek</span>
+            <span class="skill-chip">Ollama</span>
+            <span class="skill-chip">Knowledge Graph</span>
+            <span class="skill-chip">Embeddings</span>
+          </div>
+        </div>
+
+        <div class="skill-block">
+          <div class="skill-label">AI 集成平台</div>
+          <div class="skill-list">
+            <span class="skill-chip">Claude Desktop</span>
+            <span class="skill-chip">讯飞星辰</span>
+            <span class="skill-chip">阿里百炼</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGUAGE -->
+      <section class="section">
+        <div class="section-title">语言能力</div>
+        <div class="skill-block">
+          <div class="skill-label">英语 · 雅思</div>
+          <div style="margin-top: 8px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:12px; color:var(--ink-soft);">总分</span>
+              <span style="font-family:'DM Mono',monospace; font-size:12px; color:var(--accent); font-weight:400;">7.0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:12px; color:var(--ink-muted);">口语</span>
+              <span style="font-family:'DM Mono',monospace; font-size:12px; color:var(--ink-muted);">6.5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LINKS -->
+      <section class="section">
+        <div class="section-title">链接</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <a href="https://github.com/burceasn" target="_blank" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); text-decoration:none; letter-spacing:0.04em;">GitHub ↗</a>
+          <a href="https://doi.org/10.48550/arXiv.2505.23789" target="_blank" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); text-decoration:none; letter-spacing:0.04em;">IJCAI Paper ↗</a>
+          <a href="https://github.com/burceasn/crypto-skill" target="_blank" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); text-decoration:none; letter-spacing:0.04em;">Crypto-Skill ↗</a>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────── -->
+  <footer class="resume-footer">
+    <span class="footer-note">CHEN YUXUAN · RESUME · 2025</span>
+    <span class="footer-note">电子科技大学 · 电子信息工程</span>
+  </footer>
+</div>
+
+
+<!-- ── PDF Export Button ──────────────────── -->
+<div class="print-hint" id="printHint" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+  <div style="background:white; padding:32px 40px; border-radius:4px; max-width:360px; font-family:'IBM Plex Sans',sans-serif; text-align:center; box-shadow:0 8px 40px rgba(0,0,0,0.3);">
+    <div style="font-size:13px; font-weight:600; color:#1a1a1a; margin-bottom:12px;">导出 PDF 步骤</div>
+    <ol style="text-align:left; font-size:12px; color:#3d3d3d; line-height:2; padding-left:20px; margin-bottom:20px;">
+      <li>在弹出的打印对话框中</li>
+      <li>目标/打印机 选择 <strong>「另存为 PDF」</strong></li>
+      <li>纸张选 <strong>A4</strong>，边距选 <strong>「无」</strong></li>
+      <li>勾选 <strong>「背景图形」</strong></li>
+      <li>点击保存</li>
+    </ol>
+    <button onclick="document.getElementById('printHint').style.display='none'; window.print();"
+      style="background:#1a1a1a; color:white; border:none; padding:10px 28px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; border-radius:3px; width:100%;">
+      继续 → 打开打印
+    </button>
+  </div>
+</div>
+
+<button class="print-btn" onclick="document.getElementById('printHint').style.display='flex'">⬇ 导出 PDF</button>
+
+</body>
+</html>
