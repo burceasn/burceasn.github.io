@@ -1,6 +1,6 @@
 姓名: 陈雨轩
 
-电话: +86 18980458046		邮箱: bruce123asn@gmail.com 		GitHub: https://github.com/burceasn
+GitHub: https://github.com/burceasn
 
 性别男 年龄 22 籍贯四川
 
@@ -33,6 +33,7 @@
 - Harmonic Credit Model计算作者贡献权重
 
 **RAG检索设计**：
+
 - **混合检索架构**：语义向量（Embeddings）+ 关键词匹配 + 知识图谱关系推理
 - **QA-GAP创新解决**：发现embedding model为instruction-aware类型，编写针对性instruction prefix解决语义不对称问题，显著提升召回率
 
@@ -66,7 +67,7 @@
 
 **项目用途**: 参加科大讯飞Agent Building比赛 | **技术栈**: FastMCP / Python
 
-深入实践MCP（Model Context Protocol）协议，理解Agent工具标准化：
+深入实践MCP (Model Context Protocol) 协议，理解Agent工具标准化：
 
 **MCP协议实现**：
 
@@ -81,7 +82,7 @@
 - **智能输入解析**：支持公司名称/代码/模糊匹配多种输入，降低Agent调用门槛
 - **缓存机制**：本地缓存+半年自动刷新，减少API调用频率
 
-**Claude Desktop集成配置**：
+**Claude Code集成配置**：
 
 ```json
 {
@@ -107,6 +108,7 @@
 - **Skill设计**：理解触发条件定义、参数提取规则、职责边界划分
 
 **Agent架构关键概念**：
+
 - **Tool vs Skill vs MCP**：理解三者的定位差异与集成方式
 - **Function Calling**：理解JSON Schema约束、结构化输出、多轮调用
 - **Agent循环**：理解Plan → Execute → Observe → Reflect的执行循环
